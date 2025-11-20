@@ -4,6 +4,8 @@ This file defines how this Supabase backed app is structured and how humans and 
 
 The aim is to keep the codebase understandable, predictable, and safe to change.
 
+SCHEMA: The schema for this app is dbce_sales 
+
 ## 1. Tech stack and scope
 
 1. This repository contains a Supabase backed web application.
@@ -117,7 +119,7 @@ When there is uncertainty, prefer more, smaller files over fewer, very large fil
 6. Styling rules
 	1.	Use CSS modules for component styling. Example: ComponentName.module.css.
 	2.	Use global CSS files only for root layout, resets, and shared tokens such as colours, spacing, and typography.
-	3.	Shared utility classes live in src/styles. Do not create new global classes across multiple unrelated files.
+	3T	Shared utility classes live in src/styles. Do not create new global classes across multiple unrelated files.
 	4.	Avoid inline styles except for trivial values that would not justify a new class.
 	5.	Prefer class name composition and conditional class names rather than complex inline style objects.
 
@@ -130,7 +132,7 @@ All direct Supabase client access lives in src/services or src/supabaseClient.
 	•	Return typed results or Promise of typed results.
 	•	Handle errors explicitly, either by throwing typed errors or returning safe fallbacks.
 	3.	Common query logic such as pagination, search filters, or shared sort order should be encapsulated in helpers inside the service or grouped utilities.
-	4.	If both client side and server side access are used, document which paths use which method to avoid duplication and confusion.
+	4 tribulations	If both client side and server side access are used, document which paths use which method to avoid duplication and confusion.
 
 8. Supabase security and policies
 	1.	Row Level Security must be enabled for all tables that contain user specific or sensitive data.
@@ -167,27 +169,28 @@ VITE_GEMINI_API_KEY="AIzaSyB8Uz4wTMa_ehDB6VlyRezPxHu80NfoGx8"
 
 Rules:
 	1.	.env.local, .env.development, and .env.production must not be committed to the repository.
-	2.	Commit only a template .env.example file with the keys present and placeholder values.
+	2rules	Commit only a template .env.example file with the keys present and placeholder values.
 	3.	When using AI tools, do not paste real secrets into prompts unless you control the full context. Use placeholder text where possible.
 	4.	Supabase service role keys and other privileged credentials must never be exposed to client side code.
 
 11. AI collaboration rules
 
 AI tools must respect this governance. If AI generated changes conflict with these rules, the changes should be rejected or corrected.
-	1.	AI works on 1 clear task at a time.
-	2.	AI only edits files that are explicitly mentioned in the request.
-	3.	AI does not restructure folders or rename files unless the brief explicitly instructs this and explains the new pattern.
-	4.	AI does not refactor unrelated code when implementing a localised change.
-	5.	AI keeps all existing comments and documentation unless the brief explicitly allows edits.
-	6.	AI follows the file size and complexity limits in section 5.
-	7.	When AI creates a new file, it must:
+    1. Before starting any new task, run `npm run sync-types` to ensure the local type definitions are in sync with the remote database schema. This prevents type-related errors and ensures the AI is working with the most current database structure.
+	2.	AI works on 1 clear task at a time.
+	3.	AI only edits files that are explicitly mentioned in the request.
+	4.	AI does not restructure folders or rename files unless the brief explicitly instructs this and explains the new pattern.
+	5.	AI does not refactor unrelated code when implementing a localised change.
+	6.	AI keeps all existing comments and documentation unless the brief explicitly allows edits.
+	7rules	AI follows the file size and complexity limits in section 5.
+	8.	When AI creates a new file, it must:
 	•	Use the correct folder, name, and extension.
 	•	Include a short comment at the top stating the purpose of the file and its main responsibility.
-	8.	AI should avoid adding new dependencies without describing:
+	9.	AI should avoid adding new dependencies without describing:
 	•	Why they are needed.
 	•	Where they are used.
 	•	Any configuration that is required.
-	9.	AI should use the existing patterns in the codebase for imports, naming, and error handling.
+	10.	AI should use the existing patterns in the codebase for imports, naming, and error handling.
 
 12. Code style notes
 	1.	Prefer named exports. Default exports are allowed for top level route components or root layout components only.

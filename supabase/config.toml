@@ -1,0 +1,18 @@
+# supabase/config.toml
+
+# This file is used to configure the Supabase project.
+# See https://supabase.com/docs/guides/cli/config for more information.
+
+project_id = "peebofuxrdjjhlvhglmy"
+
+[api]
+port = 8000
+
+[db]
+port = 5432
+
+[studio]
+port = 54321
+
+[inbucket]
+port = 54324
