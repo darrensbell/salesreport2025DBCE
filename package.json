@@ -8,10 +8,12 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "sync-types": "npx supabase gen types typescript --project-id peebofuxrdjjhlvhglmy --schema dbce_sales > supabase/types/database.types.ts"
+    "sync-types": "npx supabase gen types typescript --project-id peebofuxrdjjhlvhglmy --schema dbce_sales > supabase/types/database.types.ts",
+    "deploy": "npx supabase functions deploy"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.84.0",
+    "date-fns": "^4.1.0",
     "papaparse": "^5.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

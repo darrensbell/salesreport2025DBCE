@@ -1,5 +1,4 @@
-// This component displays a single statistic card.
-import styles from './StatCard.module.css';
+import styles from '../styles/StatCard.module.css';
 
 interface StatCardProps {
     title: string;
@@ -7,12 +6,12 @@ interface StatCardProps {
     subtitle: string;
 }
 
-const StatCard = ({ title, value, subtitle }: StatCardProps) => {
+const StatCard: React.FC<StatCardProps> = ({ title, value, subtitle }) => {
     return (
         <div className={styles.statCard}>
-            <div className={styles.statCardTitle}>{title}</div>
-            <div className={styles.statCardValue}>{value}</div>
-            <div className={styles.statCardSubtitle}>{subtitle}</div>
+            <h3>{title}</h3>
+            <p>{value}</p>
+            <div className={styles.subtitle}>{subtitle}</div>
         </div>
     );
 };

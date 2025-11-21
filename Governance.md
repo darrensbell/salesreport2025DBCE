@@ -4,7 +4,9 @@ This file defines how this Supabase backed app is structured and how humans and 
 
 The aim is to keep the codebase understandable, predictable, and safe to change.
 
-SCHEMA: The schema for this app is dbce_sales 
+SCHEMA: The schema for this app is dbce_sales the main sales table is the dbce_sales.sales
+GITHUB REPOSITORY: https://github.com/darrensbell/salesreport2025DBCE.git 
+
 
 ## 1. Tech stack and scope
 

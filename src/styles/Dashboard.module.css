@@ -4,3 +4,16 @@
     gap: 1rem;
     padding: 1rem;
 }
+
+.eventSelector {
+    padding: 1rem;
+    text-align: right;
+}
+
+.eventSelector select {
+    padding: 0.5rem;
+    border-radius: 5px;
+    background-color: #161b22;
+    color: white;
+    border: 1px solid #30363d;
+}

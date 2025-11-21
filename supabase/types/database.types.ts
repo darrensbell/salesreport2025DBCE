@@ -106,134 +106,6 @@ export type Database = {
       }
     }
     Views: {
-      booking_window_distribution: {
-        Row: {
-          days_out: number | null
-          days_out_bucket: string | null
-          event_name: string | null
-          gross_value: number | null
-          performance_date: string | null
-          show_time: string | null
-          tickets_sold: number | null
-          transaction_date: string | null
-        }
-        Relationships: []
-      }
-      channel_mix_by_event_date: {
-        Row: {
-          average_ticket_price: number | null
-          channel_name: string | null
-          comp_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          tickets_sold: number | null
-          transaction_date: string | null
-        }
-        Relationships: []
-      }
-      channel_quality_metrics: {
-        Row: {
-          average_ticket_price: number | null
-          channel_name: string | null
-          comp_tickets: number | null
-          event_name: string | null
-          gross_share_percent: number | null
-          gross_value: number | null
-          tickets_share_percent: number | null
-          tickets_sold: number | null
-          total_gross_value: number | null
-          total_tickets_sold: number | null
-        }
-        Relationships: []
-      }
-      event_booking_window_funnel: {
-        Row: {
-          days_out_bucket: string | null
-          event_name: string | null
-          gross_share_percent: number | null
-          gross_value: number | null
-          tickets_share_percent: number | null
-          tickets_sold: number | null
-          total_gross_value: number | null
-          total_tickets_sold: number | null
-        }
-        Relationships: []
-      }
-      event_daily_kpis: {
-        Row: {
-          average_ticket_price: number | null
-          comp_tickets: number | null
-          cumulative_gross_value: number | null
-          cumulative_tickets_sold: number | null
-          event_name: string | null
-          gross_value: number | null
-          tickets_sold: number | null
-          transaction_date: string | null
-        }
-        Relationships: []
-      }
-      event_daily_trend_breaks: {
-        Row: {
-          event_name: string | null
-          gross_is_anomaly: boolean | null
-          gross_value: number | null
-          gross_z_score: number | null
-          rolling_7d_gross_avg: number | null
-          rolling_7d_gross_stddev: number | null
-          rolling_7d_tickets_avg: number | null
-          rolling_7d_tickets_stddev: number | null
-          tickets_is_anomaly: boolean | null
-          tickets_sold: number | null
-          tickets_z_score: number | null
-          transaction_date: string | null
-        }
-        Relationships: []
-      }
-      event_dow_sales_patterns: {
-        Row: {
-          average_ticket_price: number | null
-          comp_tickets: number | null
-          event_name: string | null
-          gross_share_percent: number | null
-          gross_value: number | null
-          tickets_share_percent: number | null
-          tickets_sold: number | null
-          total_gross_value: number | null
-          total_tickets_sold: number | null
-          transaction_dow: string | null
-        }
-        Relationships: []
-      }
-      event_forecasting_inputs: {
-        Row: {
-          avg_daily_gross: number | null
-          avg_daily_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          gross_velocity_index: number | null
-          rolling_28d_gross: number | null
-          rolling_28d_tickets: number | null
-          rolling_7d_gross: number | null
-          rolling_7d_tickets: number | null
-          tickets_sold: number | null
-          tickets_velocity_index: number | null
-          transaction_date: string | null
-        }
-        Relationships: []
-      }
-      event_lifetime_totals: {
-        Row: {
-          average_ticket_price: number | null
-          event_name: string | null
-          first_performance_date: string | null
-          last_performance_date: string | null
-          total_comp_tickets: number | null
-          total_gross_value: number | null
-          total_tickets_all: number | null
-          total_tickets_sold: number | null
-        }
-        Relationships: []
-      }
       event_summary: {
         Row: {
           average_ticket_price: number | null
@@ -252,82 +124,6 @@ export type Database = {
           total_comp_tickets: number | null
           total_gross_value: number | null
           total_tickets_sold: number | null
-        }
-        Relationships: []
-      }
-      event_view__: {
-        Row: {
-          event_name: string | null
-          show_id: string | null
-          show_time: string | null
-          ticket_qty_available: number | null
-          venue_name: string | null
-          venue_total_capacity: number | null
-        }
-        Insert: {
-          event_name?: string | null
-          show_id?: string | null
-          show_time?: string | null
-          ticket_qty_available?: number | null
-          venue_name?: string | null
-          venue_total_capacity?: number | null
-        }
-        Update: {
-          event_name?: string | null
-          show_id?: string | null
-          show_time?: string | null
-          ticket_qty_available?: number | null
-          venue_name?: string | null
-          venue_total_capacity?: number | null
-        }
-        Relationships: []
-      }
-      event_view__w_: {
-        Row: {
-          event_name: string | null
-          show_id: string | null
-          show_time: string | null
-          ticket_qty_available: number | null
-          venue_name: string | null
-          venue_total_capacity: number | null
-        }
-        Insert: {
-          event_name?: string | null
-          show_id?: string | null
-          show_time?: string | null
-          ticket_qty_available?: number | null
-          venue_name?: string | null
-          venue_total_capacity?: number | null
-        }
-        Update: {
-          event_name?: string | null
-          show_id?: string | null
-          show_time?: string | null
-          ticket_qty_available?: number | null
-          venue_name?: string | null
-          venue_total_capacity?: number | null
-        }
-        Relationships: []
-      }
-      heatmap_price_band_by_performance_week: {
-        Row: {
-          comp_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          performance_week: number | null
-          price_band_name: string | null
-          tickets_sold: number | null
-        }
-        Relationships: []
-      }
-      heatmap_sales_by_week_and_dow: {
-        Row: {
-          comp_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          performance_dow: string | null
-          performance_week: number | null
-          tickets_sold: number | null
         }
         Relationships: []
       }
@@ -391,77 +187,6 @@ export type Database = {
           transaction_completed_date_time?: string | null
           transaction_date?: string | null
           transaction_dow?: string | null
-        }
-        Relationships: []
-      }
-      performance_occupancy_by_event_date_showtime: {
-        Row: {
-          comp_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          occupancy_percent: number | null
-          performance_capacity: number | null
-          performance_date: string | null
-          show_time: string | null
-          tickets_sold: number | null
-          total_tickets: number | null
-          venue_name: string | null
-          venue_total_capacity: number | null
-        }
-        Relationships: []
-      }
-      performance_occupancy_by_showtime: {
-        Row: {
-          comp_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          occupancy_percent: number | null
-          performance_capacity: number | null
-          performance_date: string | null
-          show_time: string | null
-          tickets_sold: number | null
-          total_tickets: number | null
-          venue_name: string | null
-          venue_total_capacity: number | null
-        }
-        Relationships: []
-      }
-      price_band_booking_window: {
-        Row: {
-          average_ticket_price: number | null
-          comp_tickets: number | null
-          days_out: number | null
-          days_out_bucket: string | null
-          event_name: string | null
-          gross_value: number | null
-          performance_date: string | null
-          price_band_name: string | null
-          show_time: string | null
-          tickets_sold: number | null
-          transaction_date: string | null
-        }
-        Relationships: []
-      }
-      price_band_elasticity_summary: {
-        Row: {
-          days_out_bucket: string | null
-          event_name: string | null
-          gross_value: number | null
-          price_band_name: string | null
-          tickets_sold: number | null
-        }
-        Relationships: []
-      }
-      price_band_mix_by_event_date_showtime: {
-        Row: {
-          average_ticket_price: number | null
-          comp_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          performance_date: string | null
-          price_band_name: string | null
-          show_time: string | null
-          tickets_sold: number | null
         }
         Relationships: []
       }
@@ -906,23 +631,6 @@ export type Database = {
         }
         Relationships: []
       }
-      showtime_patterns: {
-        Row: {
-          average_occupancy_percent: number | null
-          average_ticket_price: number | null
-          comp_tickets: number | null
-          event_name: string | null
-          gross_value: number | null
-          performance_capacity: number | null
-          performance_count: number | null
-          show_time: string | null
-          tickets_sold: number | null
-          total_tickets: number | null
-          venue_name: string | null
-          venue_total_capacity: number | null
-        }
-        Relationships: []
-      }
       subtotal_by_date_event: {
         Row: {
           average_ticket_price: number | null
@@ -955,16 +663,6 @@ export type Database = {
           total_gross_value: number | null
           total_tickets_sold: number | null
           transaction_date: string | null
-        }
-        Relationships: []
-      }
-      weighted_atp_by_days_out: {
-        Row: {
-          days_out_bucket: string | null
-          event_name: string | null
-          gross_value: number | null
-          tickets_sold: number | null
-          weighted_atp: number | null
         }
         Relationships: []
       }
