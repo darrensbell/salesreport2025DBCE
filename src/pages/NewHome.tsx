@@ -1,29 +1,28 @@
-
 // This is the new home page, which displays a statistical overview.
-import { useEffect, useState } from 'react';
-import { getEventSummary, getSalesYesterday } from '../services/dataService';
-import { EventSummary, SalesYesterday } from '../types/data';
-import StatCard from '../components/StatCard';
-import CsvIngestion from './admin/CsvIngestion';
-import Modal from '../components/Modal';
+import { useEffect, useState } from 'react'
+import { getEventSummary, getSalesYesterday } from '../services/dataService'
+import { EventSummary, SalesYesterday } from '../types/data'
+import StatCard from '../components/StatCard'
+import CsvIngestion from './admin/CsvIngestion'
+import Modal from '../components/Modal'
 
 const NewHome = () => {
-  const [eventSummary, setEventSummary] = useState<EventSummary[] | null>(null);
+  const [eventSummary, setEventSummary] = useState<EventSummary[] | null>(null)
   const [salesYesterday, setSalesYesterday] = useState<SalesYesterday[] | null>(
-    null
-  );
-  const [isModalOpen, setIsModalOpen] = useState(false);
+    null,
+  )
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   useEffect(() => {
     const fetchData = async () => {
-      const summary = await getEventSummary();
-      setEventSummary(summary);
-      const yesterday = await getSalesYesterday();
-      setSalesYesterday(yesterday);
-    };
+      const summary = await getEventSummary()
+      setEventSummary(summary)
+      const yesterday = await getSalesYesterday()
+      setSalesYesterday(yesterday)
+    }
 
-    fetchData();
-  }, []);
+    fetchData()
+  }, [])
 
   return (
     <div>
@@ -56,8 +55,12 @@ const NewHome = () => {
               key={stat.event_name}
               label={stat.event_name}
               value={stat.total_tickets_sold}
-              secondaryLabel="Total Revenue"
-              secondaryValue={stat.total_revenue ? `$${stat.total_revenue.toLocaleString()}` : 'N/A'}
+              secondaryLabel='Total Revenue'
+              secondaryValue={
+                stat.total_revenue
+                  ? `$${stat.total_revenue.toLocaleString()}`
+                  : 'N/A'
+              }
             />
           ))}
         </div>
@@ -66,7 +69,7 @@ const NewHome = () => {
         <CsvIngestion />
       </Modal>
     </div>
-  );
-};
+  )
+}
 
-export default NewHome;
+export default NewHome

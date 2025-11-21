@@ -4,9 +4,11 @@ This file defines how this Supabase backed app is structured and how humans and 
 
 The aim is to keep the codebase understandable, predictable, and safe to change.
 
-SCHEMA: The schema for this app is dbce_sales the main sales table is the dbce_sales.sales
-GITHUB REPOSITORY: https://github.com/darrensbell/salesreport2025DBCE.git 
+## 0.1 Misc rules
 
+SCHEMA: The schema for this app is dbce_sales the main sales table is the dbce_sales.sales
+GITHUB REPOSITORY: https://github.com/darrensbell/salesreport2025DBCE.git
+Before any saves to github run linter / prettier functions.
 
 ## 1. Tech stack and scope
 
@@ -209,3 +211,4 @@ AI tools must respect this governance. If AI generated changes conflict with the
 	2.	If there is a conflict between older documentation and this file, this file takes precedence unless another document states otherwise.
 	3.	Significant decisions about architecture or process should be recorded in a short docs/decision-log.md file with date, summary, and rationale.
 
+```
